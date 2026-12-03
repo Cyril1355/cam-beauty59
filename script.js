@@ -464,17 +464,11 @@ document.addEventListener('DOMContentLoaded', () => {
             e.preventDefault(); 
 
             const titleText = this.querySelector('.item-title')?.textContent.toLowerCase() || '';
-            
-            const isOngleCasseMoins1 = titleText.includes('ongle cassé - 1 semaine') || titleText.includes('ongle cassé -1 semaine');
-            const isOngleCassePlus1 = titleText.includes('ongle cassé + 1 semaine') || titleText.includes('ongle cassé +1 semaine');
-            const isOngleCasse = isOngleCasseMoins1 || isOngleCassePlus1;
 
             const isRemplissageGel = titleText.includes('remplissage gel');
             const isClassicAddon = titleText.includes('french') || titleText.includes('baby') || titleText.includes('effects') || titleText.includes('strass');
             
-            const isRemplissageSimple = (titleText.includes('remplissage 3 semaines') || titleText.includes('remplissage  3 semaines')) && !titleText.includes('+');
-            const isRemplissagePlus = titleText.includes('remplissage + 3 semaines') || titleText.includes('remplissage  + 3 semaines');
-            const isRemplissageCils = isRemplissageSimple || isRemplissagePlus;
+            const isRemplissageSimple = (titleText.includes('remplissage 3 semaines max');
 
             const isTeintureSourcils = titleText.includes('teinture sourcils');
             const isRehaussementCils = titleText.includes('rehaussement');
@@ -521,18 +515,11 @@ document.addEventListener('DOMContentLoaded', () => {
             if (isRemplissageSimple) {
                 document.querySelectorAll('.prestation-link.selected').forEach(l => {
                     const t = l.querySelector('.item-title')?.textContent.toLowerCase() || '';
-                    if (t.includes('remplissage + 3 semaines') || t.includes('remplissage  + 3 semaines')) {
+                    if (t.includes('remplissage 3 semaines max') {
                         l.classList.remove('selected');
                     }
                 });
-            } else if (isRemplissagePlus) {
-                document.querySelectorAll('.prestation-link.selected').forEach(l => {
-                    const t = l.querySelector('.item-title')?.textContent.toLowerCase() || '';
-                    if ((t.includes('remplissage 3 semaines') || t.includes('remplissage  3 semaines')) && !t.includes('+')) {
-                        l.classList.remove('selected');
-                    }
-                });
-            }
+            } 
 
             // RÈGLE : Remplissage 3 semaines / + 3 semaines uniquement si une extension de cils est active
             if (isRemplissageCils) {
