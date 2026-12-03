@@ -212,432 +212,40 @@ document.addEventListener('DOMContentLoaded', () => {
     const checkbox = document.getElementById('agree-policy');
     const bookingBtn = document.getElementById('booking-btn');
     const prestationLinks = document.querySelectorAll('.prestation-link[data-url]');
+    const defaultBooksyUrl = "https://booksy.com/fr-fr/79159_cam-beauty-x-eternel-esthetique_instituts-de-beaute_110907_helesmes#ba_s=sh_1";
 
     function updateBookingSelection() {
         if (!bookingBtn) return;
 
-        const selectedMain = document.querySelector('.prestation-link.selected:not(.addon)');
-        
-        // Récupère tous les addons sélectionnés
-        const selectedAddons = Array.from(document.querySelectorAll('.prestation-link.selected.addon'));
-        const addonTitles = selectedAddons.map(l => l.querySelector('.item-title')?.textContent.toLowerCase().trim() || '');
+        const selectedPrestation = document.querySelector('.prestation-link.selected');
 
-        if (!selectedMain) {
+        if (!selectedPrestation) {
             bookingBtn.setAttribute('href', '#');
             return;
         }
 
-        let targetUrl = selectedMain.dataset.url;
-        const mainTitle = selectedMain.querySelector('.item-title')?.textContent.toLowerCase().trim();
-
-        // ===== SEMI PERMANENT PÉDICURE (En premier car plus spécifique) =====
-        if (mainTitle.includes("semi permanent couleur unie + pédicure")) {
-            const hasRemplissage = addonTitles.some(t => t.includes("remplissage gel"));
-            const hasFrench = addonTitles.some(t => t.includes("french"));
-            const hasBaby = addonTitles.some(t => t.includes("baby"));
-            const hasEffects = addonTitles.some(t => t.includes("effects"));
-            const hasStrass = addonTitles.some(t => t.includes("strass"));
-
-            if (hasRemplissage && hasFrench) {
-                targetUrl = "https://booksy.com/fr-fr/79159_cam-beauty-x-eternel-esthetique_instituts-de-beaute_110907_helesmes#ba_s=sh_1";
-            }
-            else if (hasRemplissage && hasBaby) {
-                targetUrl = "https://booksy.com/fr-fr/79159_cam-beauty-x-eternel-esthetique_instituts-de-beaute_110907_helesmes#ba_s=sh_1";
-            }
-            else if (hasRemplissage && hasEffects) {
-                targetUrl = "https://booksy.com/fr-fr/79159_cam-beauty-x-eternel-esthetique_instituts-de-beaute_110907_helesmes#ba_s=sh_1";
-            }
-            else if (hasRemplissage && hasStrass) {
-                targetUrl = "https://booksy.com/fr-fr/79159_cam-beauty-x-eternel-esthetique_instituts-de-beaute_110907_helesmes#ba_s=sh_1";
-            }
-            else if (hasRemplissage) {
-                targetUrl = "https://booksy.com/fr-fr/79159_cam-beauty-x-eternel-esthetique_instituts-de-beaute_110907_helesmes#ba_s=sh_1";
-            }
-            else if (hasFrench) {
-                targetUrl = "https://booksy.com/fr-fr/79159_cam-beauty-x-eternel-esthetique_instituts-de-beaute_110907_helesmes#ba_s=sh_1";
-            }
-            else if (hasBaby) {
-                targetUrl = "https://booksy.com/fr-fr/79159_cam-beauty-x-eternel-esthetique_instituts-de-beaute_110907_helesmes#ba_s=sh_1";
-            }
-            else if (hasEffects) {
-                targetUrl = "https://booksy.com/fr-fr/79159_cam-beauty-x-eternel-esthetique_instituts-de-beaute_110907_helesmes#ba_s=sh_1";
-            }
-            else if (hasStrass) {
-                targetUrl = "https://booksy.com/fr-fr/79159_cam-beauty-x-eternel-esthetique_instituts-de-beaute_110907_helesmes#ba_s=sh_1";
-            }
-        }
-        // ===== SEMI PERMANENT COULEUR UNIE (Sans pédicure) =====
-        else if (mainTitle.includes("semi permanent couleur unie")) {
-            const hasRemplissage = addonTitles.some(t => t.includes("remplissage gel"));
-            const hasFrench = addonTitles.some(t => t.includes("french"));
-            const hasBaby = addonTitles.some(t => t.includes("baby"));
-            const hasEffects = addonTitles.some(t => t.includes("effects"));
-            const hasStrass = addonTitles.some(t => t.includes("strass"));
-
-            if (hasRemplissage && hasFrench) {
-                targetUrl = "https://booksy.com/fr-fr/79159_cam-beauty-x-eternel-esthetique_instituts-de-beaute_110907_helesmes#ba_s=sh_1";
-            }
-            else if (hasRemplissage && hasBaby) {
-                targetUrl = "https://booksy.com/fr-fr/79159_cam-beauty-x-eternel-esthetique_instituts-de-beaute_110907_helesmes#ba_s=sh_1";
-            }
-            else if (hasRemplissage && hasEffects) {
-                targetUrl = "https://booksy.com/fr-fr/79159_cam-beauty-x-eternel-esthetique_instituts-de-beaute_110907_helesmes#ba_s=sh_1";
-            }
-            else if (hasRemplissage && hasStrass) {
-                targetUrl = "https://booksy.com/fr-fr/79159_cam-beauty-x-eternel-esthetique_instituts-de-beaute_110907_helesmes#ba_s=sh_1";
-            }
-            else if (hasRemplissage) {
-                targetUrl = "https://booksy.com/fr-fr/79159_cam-beauty-x-eternel-esthetique_instituts-de-beaute_110907_helesmes#ba_s=sh_1";
-            }
-            else if (hasFrench) {
-                targetUrl = "https://booksy.com/fr-fr/79159_cam-beauty-x-eternel-esthetique_instituts-de-beaute_110907_helesmes#ba_s=sh_1";
-            }
-            else if (hasBaby) {
-                targetUrl = "https://booksy.com/fr-fr/79159_cam-beauty-x-eternel-esthetique_instituts-de-beaute_110907_helesmes#ba_s=sh_1";
-            }
-            else if (hasEffects) {
-                targetUrl = "https://booksy.com/fr-fr/79159_cam-beauty-x-eternel-esthetique_instituts-de-beaute_110907_helesmes#ba_s=sh_1";
-            }
-            else if (hasStrass) {
-                targetUrl = "https://booksy.com/fr-fr/79159_cam-beauty-x-eternel-esthetique_instituts-de-beaute_110907_helesmes#ba_s=sh_1";
-            }
-        }
-        // ===== GAINAGE =====
-        else if (mainTitle.includes("gainage ongles naturels")) {
-            const hasRemplissage = addonTitles.some(t => t.includes("remplissage gel"));
-            const hasFrench = addonTitles.some(t => t.includes("french"));
-            const hasBaby = addonTitles.some(t => t.includes("baby"));
-            const hasEffects = addonTitles.some(t => t.includes("effects"));
-            const hasStrass = addonTitles.some(t => t.includes("strass"));
-
-            if (hasRemplissage && hasFrench) {
-                targetUrl = "https://booksy.com/fr-fr/79159_cam-beauty-x-eternel-esthetique_instituts-de-beaute_110907_helesmes#ba_s=sh_1";
-            }
-            else if (hasRemplissage && hasBaby) {
-                targetUrl = "https://booksy.com/fr-fr/79159_cam-beauty-x-eternel-esthetique_instituts-de-beaute_110907_helesmes#ba_s=sh_1";
-            }
-            else if (hasRemplissage && hasEffects) {
-                targetUrl = "https://booksy.com/fr-fr/79159_cam-beauty-x-eternel-esthetique_instituts-de-beaute_110907_helesmes#ba_s=sh_1";
-            }
-            else if (hasRemplissage && hasStrass) {
-                targetUrl = "https://booksy.com/fr-fr/79159_cam-beauty-x-eternel-esthetique_instituts-de-beaute_110907_helesmes#ba_s=sh_1";
-            }
-            else if (hasRemplissage) {
-                targetUrl = "https://booksy.com/fr-fr/79159_cam-beauty-x-eternel-esthetique_instituts-de-beaute_110907_helesmes#ba_s=sh_1";
-            }
-            else if (hasFrench) {
-                targetUrl = "https://booksy.com/fr-fr/79159_cam-beauty-x-eternel-esthetique_instituts-de-beaute_110907_helesmes#ba_s=sh_1";
-            }
-            else if (hasBaby) {
-                targetUrl = "https://booksy.com/fr-fr/79159_cam-beauty-x-eternel-esthetique_instituts-de-beaute_110907_helesmes#ba_s=sh_1";
-            }
-            else if (hasEffects) {
-                targetUrl = "https://booksy.com/fr-fr/79159_cam-beauty-x-eternel-esthetique_instituts-de-beaute_110907_helesmes#ba_s=sh_1";
-            }
-            else if (hasStrass) {
-                targetUrl = "https://booksy.com/fr-fr/79159_cam-beauty-x-eternel-esthetique_instituts-de-beaute_110907_helesmes#ba_s=sh_1";
-            }
-        }
-        // ===== RALLONGEMENT GEL S-M =====
-        else if (mainTitle.includes("rallongement gel s-m")) {
-            const hasRemplissage = addonTitles.some(t => t.includes("remplissage gel"));
-            const hasFrench = addonTitles.some(t => t.includes("french"));
-            const hasBaby = addonTitles.some(t => t.includes("baby"));
-            const hasEffects = addonTitles.some(t => t.includes("effects"));
-            const hasStrass = addonTitles.some(t => t.includes("strass"));
-
-            if (hasRemplissage && hasFrench) {
-                targetUrl = "https://booksy.com/fr-fr/79159_cam-beauty-x-eternel-esthetique_instituts-de-beaute_110907_helesmes#ba_s=sh_1";
-            }
-            else if (hasRemplissage && hasBaby) {
-                targetUrl = "https://booksy.com/fr-fr/79159_cam-beauty-x-eternel-esthetique_instituts-de-beaute_110907_helesmes#ba_s=sh_1";
-            }
-            else if (hasRemplissage && hasEffects) {
-                targetUrl = "https://booksy.com/fr-fr/79159_cam-beauty-x-eternel-esthetique_instituts-de-beaute_110907_helesmes#ba_s=sh_1";
-            }
-            else if (hasRemplissage && hasStrass) {
-                targetUrl = "https://booksy.com/fr-fr/79159_cam-beauty-x-eternel-esthetique_instituts-de-beaute_110907_helesmes#ba_s=sh_1";
-            }
-            else if (hasRemplissage) {
-                targetUrl = "https://booksy.com/fr-fr/79159_cam-beauty-x-eternel-esthetique_instituts-de-beaute_110907_helesmes#ba_s=sh_1";
-            }
-            else if (hasFrench) {
-                targetUrl = "https://booksy.com/fr-fr/79159_cam-beauty-x-eternel-esthetique_instituts-de-beaute_110907_helesmes#ba_s=sh_1";
-            }
-            else if (hasBaby) {
-                targetUrl = "https://booksy.com/fr-fr/79159_cam-beauty-x-eternel-esthetique_instituts-de-beaute_110907_helesmes#ba_s=sh_1";
-            }
-            else if (hasEffects) {
-                targetUrl = "https://booksy.com/fr-fr/79159_cam-beauty-x-eternel-esthetique_instituts-de-beaute_110907_helesmes#ba_s=sh_1";
-            }
-            else if (hasStrass) {
-                targetUrl = "https://booksy.com/fr-fr/79159_cam-beauty-x-eternel-esthetique_instituts-de-beaute_110907_helesmes#ba_s=sh_1";
-            }
-        }
-// ===== RALLONGEMENT GEL L-XL =====
-        else if (mainTitle.includes("rallongement gel l") && mainTitle.includes("xl")) {
-            const hasRemplissage = addonTitles.some(t => t.includes("remplissage gel"));
-            const hasFrench = addonTitles.some(t => t.includes("french"));
-            const hasBaby = addonTitles.some(t => t.includes("baby"));
-            const hasEffects = addonTitles.some(t => t.includes("effects"));
-            const hasStrass = addonTitles.some(t => t.includes("strass"));
-
-            if (hasRemplissage && hasFrench) {
-                targetUrl = "https://booksy.com/fr-fr/79159_cam-beauty-x-eternel-esthetique_instituts-de-beaute_110907_helesmes#ba_s=sh_1";
-        }
-            else if (hasRemplissage && hasBaby) {
-                targetUrl = "https://booksy.com/fr-fr/79159_cam-beauty-x-eternel-esthetique_instituts-de-beaute_110907_helesmes#ba_s=sh_1";
-        }
-            else if (hasRemplissage && hasEffects) {
-                targetUrl = "https://booksy.com/fr-fr/79159_cam-beauty-x-eternel-esthetique_instituts-de-beaute_110907_helesmes#ba_s=sh_1";
-        }
-            else if (hasRemplissage && hasStrass) {
-                targetUrl = "https://booksy.com/fr-fr/79159_cam-beauty-x-eternel-esthetique_instituts-de-beaute_110907_helesmes#ba_s=sh_1";
-        }
-            else if (hasRemplissage) {
-                targetUrl = "https://booksy.com/fr-fr/79159_cam-beauty-x-eternel-esthetique_instituts-de-beaute_110907_helesmes#ba_s=sh_1";
-        }
-            else if (hasFrench) {
-                targetUrl = "https://booksy.com/fr-fr/79159_cam-beauty-x-eternel-esthetique_instituts-de-beaute_110907_helesmes#ba_s=sh_1";
-        }
-            else if (hasBaby) {
-                targetUrl = "https://booksy.com/fr-fr/79159_cam-beauty-x-eternel-esthetique_instituts-de-beaute_110907_helesmes#ba_s=sh_1";
-        }
-            else if (hasEffects) {
-                targetUrl = "https://booksy.com/fr-fr/79159_cam-beauty-x-eternel-esthetique_instituts-de-beaute_110907_helesmes#ba_s=sh_1";
-        }
-            else if (hasStrass) {
-                targetUrl = "https://booksy.com/fr-fr/79159_cam-beauty-x-eternel-esthetique_instituts-de-beaute_110907_helesmes#ba_s=sh_1";
-        }
-    }
-// ===== EXTENSION CIL À CIL =====
-        else if (mainTitle.includes("extension cil à cil")) {
-            const hasRemplissage1 = addonTitles.some(t => t.includes("3 semaines") && !t.includes("+"));
-            const hasRemplissage2 = addonTitles.some(t => t.includes("3 semaines") && t.includes("+"));
-
-            if (hasRemplissage1) {
-                targetUrl = "https://booksy.com/fr-fr/79159_cam-beauty-x-eternel-esthetique_instituts-de-beaute_110907_helesmes#ba_s=sh_1";
-        }
-            else if (hasRemplissage2) {
-                targetUrl = "https://booksy.com/fr-fr/79159_cam-beauty-x-eternel-esthetique_instituts-de-beaute_110907_helesmes#ba_s=sh_1";
-        }
-    }
-    // ===== EXTENSION MIXTE =====
-        else if (mainTitle.includes("extension mixte")) {
-            const hasRemplissage1 = addonTitles.some(t => t.includes("3 semaines") && !t.includes("+"));
-            const hasRemplissage2 = addonTitles.some(t => t.includes("3 semaines") && t.includes("+"));
-
-            if (hasRemplissage1) {
-                targetUrl = "https://booksy.com/fr-fr/79159_cam-beauty-x-eternel-esthetique_instituts-de-beaute_110907_helesmes#ba_s=sh_1";
-        }
-            else if (hasRemplissage2) {
-                targetUrl = "https://booksy.com/fr-fr/79159_cam-beauty-x-eternel-esthetique_instituts-de-beaute_110907_helesmes#ba_s=sh_1";
-        }
-    }
-    // ===== EXTENSION VOLUME RUSSE =====
-        else if (mainTitle.includes("volume russe")) {
-            const hasRemplissage1 = addonTitles.some(t => t.includes("3 semaines") && !t.includes("+"));
-            const hasRemplissage2 = addonTitles.some(t => t.includes("3 semaines") && t.includes("+"));
-
-            if (hasRemplissage1) {
-                targetUrl = "https://booksy.com/fr-fr/79159_cam-beauty-x-eternel-esthetique_instituts-de-beaute_110907_helesmes#ba_s=sh_1";
-        }
-            else if (hasRemplissage2) {
-                targetUrl = "https://booksy.com/fr-fr/79159_cam-beauty-x-eternel-esthetique_instituts-de-beaute_110907_helesmes#ba_s=sh_1";
-        }
-    }
-        // ===== Teinture sourcils =====
-            else if (mainTitle.includes("rehaussement de cils")) {
-                const hasTeinture = addonTitles.some(t => t.includes("teinture sourcils"));
-
-                if (hasTeinture) {
-                    targetUrl = "https://booksy.com/fr-fr/79159_cam-beauty-x-eternel-esthetique_instituts-de-beaute_110907_helesmes#ba_s=sh_1";
-            }
-        }
-
+        const targetUrl = selectedPrestation.dataset.url || defaultBooksyUrl;
         bookingBtn.setAttribute('href', targetUrl);
     }
 
-// Gestion des clics sur les prestations
     prestationLinks.forEach(link => {
         link.addEventListener('click', function(e) {
-            e.preventDefault(); 
+            e.preventDefault();
 
-            const titleText = this.querySelector('.item-title')?.textContent.toLowerCase() || '';
-            
-            const isOngleCasseMoins1 = titleText.includes('ongle cassé - 1 semaine') || titleText.includes('ongle cassé -1 semaine');
-            const isOngleCassePlus1 = titleText.includes('ongle cassé + 1 semaine') || titleText.includes('ongle cassé +1 semaine');
-            const isOngleCasse = isOngleCasseMoins1 || isOngleCassePlus1;
+            const alreadySelected = this.classList.contains('selected');
 
-            const isRemplissageGel = titleText.includes('remplissage gel');
-            const isClassicAddon = titleText.includes('french') || titleText.includes('baby') || titleText.includes('effects') || titleText.includes('strass');
-            
-            const isRemplissageSimple = (titleText.includes('remplissage 3 semaines') || titleText.includes('remplissage  3 semaines')) && !titleText.includes('+');
-            const isRemplissagePlus = titleText.includes('remplissage + 3 semaines') || titleText.includes('remplissage  + 3 semaines');
-            const isRemplissageCils = isRemplissageSimple || isRemplissagePlus;
+            // Désélectionne toutes les autres prestations
+            prestationLinks.forEach(item => item.classList.remove('selected'));
 
-            const isTeintureSourcils = titleText.includes('teinture sourcils');
-            const isRehaussementCils = titleText.includes('rehaussement');
-            const isDeposeSeule = titleText.includes('dépose seule');
-            const isPackSourcils = titleText.includes('pack sourcils') || titleText.includes('création de la ligne');
-
-            // RÈGLE : Teinture sourcils uniquement si rehaussement des cils est actif
-            if (isTeintureSourcils) {
-                const rehaussementActif = Array.from(document.querySelectorAll('.prestation-link.selected')).some(l => {
-                    return l.querySelector('.item-title')?.textContent.toLowerCase().includes('rehaussement');
-                });
-                if (!rehaussementActif) {
-                    return; 
-                }
-            }
-
-            // RÈGLE : Si on clique sur un ongle cassé, on bloque si remplissage gel ou add-on classique actif
-            if (isOngleCasse) {
-                document.querySelectorAll('.prestation-link.selected').forEach(l => {
-                    const t = l.querySelector('.item-title')?.textContent.toLowerCase() || '';
-                    if (t.includes('remplissage gel') || t.includes('french') || t.includes('baby') || t.includes('effects') || t.includes('strass')) {
-                        l.classList.remove('selected');
-                    }
-                });
-                
-                document.querySelectorAll('.prestation-link').forEach(l => l.classList.remove('selected'));
+            // Active ou désactive la prestation cliquée
+            if (!alreadySelected) {
                 this.classList.add('selected');
-                updateBookingSelection();
-                return;
-            }
-
-            // RÈGLE : Si un ongle cassé est actif, on bloque le remplissage gel et les add-ons classiques
-            if (isRemplissageGel || isClassicAddon) {
-                const ongleCasseActif = Array.from(document.querySelectorAll('.prestation-link.selected')).some(l => {
-                    const t = l.querySelector('.item-title')?.textContent.toLowerCase() || '';
-                    return t.includes('ongle cassé');
-                });
-                if (ongleCasseActif) {
-                    return; 
-                }
-            }
-
-            // EXCLUSION MUTUELLE DES REMPLISSAGES DE CILS
-            if (isRemplissageSimple) {
-                document.querySelectorAll('.prestation-link.selected').forEach(l => {
-                    const t = l.querySelector('.item-title')?.textContent.toLowerCase() || '';
-                    if (t.includes('remplissage + 3 semaines') || t.includes('remplissage  + 3 semaines')) {
-                        l.classList.remove('selected');
-                    }
-                });
-            } else if (isRemplissagePlus) {
-                document.querySelectorAll('.prestation-link.selected').forEach(l => {
-                    const t = l.querySelector('.item-title')?.textContent.toLowerCase() || '';
-                    if ((t.includes('remplissage 3 semaines') || t.includes('remplissage  3 semaines')) && !t.includes('+')) {
-                        l.classList.remove('selected');
-                    }
-                });
-            }
-
-            // RÈGLE : Remplissage 3 semaines / + 3 semaines uniquement si une extension de cils est active
-            if (isRemplissageCils) {
-                const extensionActive = Array.from(document.querySelectorAll('.prestation-link.selected')).some(l => {
-                    const t = l.querySelector('.item-title')?.textContent.toLowerCase() || '';
-                    return t.includes('extension cil à cil') || t.includes('extension mixte') || t.includes('extension volume russe');
-                });
-                if (!extensionActive) {
-                    return;
-                }
-            }
-
-            const isExclusiveOption = isClassicAddon || isRemplissageCils;
-            const isAddon = isExclusiveOption || isTeintureSourcils || isDeposeSeule || isOngleCasse || isPackSourcils || isRemplissageGel;
-
-            if (this.classList.contains('selected')) {
-                if (isRehaussementCils) {
-                    document.querySelectorAll('.prestation-link.selected').forEach(l => {
-                        if (l.querySelector('.item-title')?.textContent.toLowerCase().includes('teinture sourcils')) {
-                            l.classList.remove('selected');
-                        }
-                    });
-                }
-                this.classList.remove('selected');
-            } else {
-                const activePackSourcils = Array.from(document.querySelectorAll('.prestation-link.selected')).some(l => {
-                    const t = l.querySelector('.item-title')?.textContent.toLowerCase() || '';
-                    return t.includes('pack sourcils') || t.includes('création de la ligne');
-                });
-
-                if (activePackSourcils && (isRemplissageCils || isClassicAddon)) {
-                    return;
-                }
-
-                if (isPackSourcils || isOngleCasse || isDeposeSeule) {
-                    document.querySelectorAll('.prestation-link').forEach(l => l.classList.remove('selected'));
-                    this.classList.add('selected');
-                    updateBookingSelection();
-                    return;
-                }
-
-                if (isRemplissageCils) {
-                    const selectedMain = document.querySelector('.prestation-link.selected:not(.addon)');
-                    if (!selectedMain) return;
-                    
-                    document.querySelectorAll('.prestation-link.selected').forEach(addon => {
-                        const aTitle = addon.querySelector('.item-title')?.textContent.toLowerCase() || '';
-                        if (aTitle.includes('remplissage 3 semaines')) {
-                            addon.classList.remove('selected');
-                        }
-                    });
-
-                    this.classList.add('selected');
-                    updateBookingSelection();
-                    return;
-                }
-
-                if (isAddon) {
-                    const selectedMain = document.querySelector('.prestation-link.selected:not(.addon)');
-
-                    if (isClassicAddon) {
-                        document.querySelectorAll('.prestation-link.selected').forEach(addon => {
-                            const aTitle = addon.querySelector('.item-title')?.textContent.toLowerCase() || '';
-                            if (aTitle.includes('french') || aTitle.includes('baby') || aTitle.includes('effects') || aTitle.includes('strass')) {
-                                addon.classList.remove('selected');
-                            }
-                        });
-                    }
-
-                    if (isTeintureSourcils) {
-                        const rehaussementActif = Array.from(document.querySelectorAll('.prestation-link.selected')).some(l => {
-                            return l.querySelector('.item-title')?.textContent.toLowerCase().includes('rehaussement');
-                        });
-                        if (rehaussementActif) {
-                            this.classList.add('selected');
-                            updateBookingSelection();
-                            return;
-                        } else {
-                            return;
-                        }
-                    }
-
-                    if (!selectedMain) return;
-
-                    this.classList.add('selected');
-                } else {
-                    // 1. On décoche les autres prestations principales
-                    document.querySelectorAll('.prestation-link:not(.addon)').forEach(l => l.classList.remove('selected'));
-                    
-                    // 2. On désélectionne TOUS les add-ons (remplissages, designs, teintures) pour repartir sur une sélection propre
-                    document.querySelectorAll('.prestation-link.selected').forEach(l => {
-                        const t = l.querySelector('.item-title')?.textContent.toLowerCase() || '';
-                        if (t.includes('remplissage') || t.includes('teinture sourcils') || t.includes('french') || t.includes('baby') || t.includes('effects') || t.includes('strass')) {
-                            l.classList.remove('selected');
-                        }
-                    });
-
-                    this.classList.add('selected');
-                }
             }
 
             updateBookingSelection();
         });
     });
-    
+
     window.toggleBookingButton = function() {
         if (!checkbox || !bookingBtn) return;
         const currentSelected = document.querySelector('.prestation-link.selected');
@@ -654,7 +262,7 @@ document.addEventListener('DOMContentLoaded', () => {
     };
 
     toggleBookingButton();
-    
+
     if (checkbox) {
         checkbox.addEventListener('change', toggleBookingButton);
     }
