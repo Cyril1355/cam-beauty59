@@ -232,7 +232,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
         // ===== SEMI PERMANENT PÉDICURE (En premier car plus spécifique) =====
         if (mainTitle.includes("semi permanent mains couleur unie")) {
-            const hasRemplissage = addonTitles.some(t => t.includes("remplissage 3 semaines max"));
+            const hasRemplissage = addonTitles.some(t => t.includes("Remplissage 3 semaines max"));
             const hasFrench = addonTitles.some(t => t.includes("french"));
             const hasBaby = addonTitles.some(t => t.includes("baby"));
             const hasEffects = addonTitles.some(t => t.includes("effects"));
