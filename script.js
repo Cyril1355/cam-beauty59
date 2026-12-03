@@ -232,7 +232,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
         // ===== SEMI PERMANENT PÉDICURE (En premier car plus spécifique) =====
         if (mainTitle.includes("semi permanent couleur unie + pédicure")) {
-            const hasRemplissage = addonTitles.some(t => t.includes("remplissage gel"));
+            const hasRemplissage = addonTitles.some(t => t.includes("remplissage 3 semaines max"));
             const hasFrench = addonTitles.some(t => t.includes("french"));
             const hasBaby = addonTitles.some(t => t.includes("baby"));
             const hasEffects = addonTitles.some(t => t.includes("effects"));
@@ -268,7 +268,7 @@ document.addEventListener('DOMContentLoaded', () => {
         }
         // ===== SEMI PERMANENT COULEUR UNIE (Sans pédicure) =====
         else if (mainTitle.includes("semi permanent couleur unie")) {
-            const hasRemplissage = addonTitles.some(t => t.includes("remplissage gel"));
+            const hasRemplissage = addonTitles.some(t => t.includes("remplissage 3 semaines max"));
             const hasFrench = addonTitles.some(t => t.includes("french"));
             const hasBaby = addonTitles.some(t => t.includes("baby"));
             const hasEffects = addonTitles.some(t => t.includes("effects"));
@@ -304,7 +304,7 @@ document.addEventListener('DOMContentLoaded', () => {
         }
         // ===== GAINAGE =====
         else if (mainTitle.includes("gainage ongles naturels")) {
-            const hasRemplissage = addonTitles.some(t => t.includes("remplissage gel"));
+            const hasRemplissage = addonTitles.some(t => t.includes("remplissage 3 semaines max"));
             const hasFrench = addonTitles.some(t => t.includes("french"));
             const hasBaby = addonTitles.some(t => t.includes("baby"));
             const hasEffects = addonTitles.some(t => t.includes("effects"));
@@ -340,7 +340,7 @@ document.addEventListener('DOMContentLoaded', () => {
         }
         // ===== RALLONGEMENT GEL S-M =====
         else if (mainTitle.includes("rallongement gel s-m")) {
-            const hasRemplissage = addonTitles.some(t => t.includes("remplissage gel"));
+            const hasRemplissage = addonTitles.some(t => t.includes("remplissage 3 semaines max"));
             const hasFrench = addonTitles.some(t => t.includes("french"));
             const hasBaby = addonTitles.some(t => t.includes("baby"));
             const hasEffects = addonTitles.some(t => t.includes("effects"));
@@ -376,7 +376,7 @@ document.addEventListener('DOMContentLoaded', () => {
         }
 // ===== RALLONGEMENT GEL L-XL =====
         else if (mainTitle.includes("rallongement gel l") && mainTitle.includes("xl")) {
-            const hasRemplissage = addonTitles.some(t => t.includes("remplissage gel"));
+            const hasRemplissage = addonTitles.some(t => t.includes("remplissage 3 semaines max"));
             const hasFrench = addonTitles.some(t => t.includes("french"));
             const hasBaby = addonTitles.some(t => t.includes("baby"));
             const hasEffects = addonTitles.some(t => t.includes("effects"));
