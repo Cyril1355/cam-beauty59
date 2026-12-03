@@ -231,8 +231,8 @@ document.addEventListener('DOMContentLoaded', () => {
         const mainTitle = selectedMain.querySelector('.item-title')?.textContent.toLowerCase().trim();
 
         // ===== SEMI PERMANENT PÉDICURE (En premier car plus spécifique) =====
-        if (mainTitle.includes("semi permanent mains couleur unie")) {
-            const hasRemplissage = addonTitles.some(t => t.includes("Remplissage 3 semaines max"));
+        if (mainTitle.includes("semi permanent couleur unie + pédicure")) {
+            const hasRemplissage = addonTitles.some(t => t.includes("remplissage gel"));
             const hasFrench = addonTitles.some(t => t.includes("french"));
             const hasBaby = addonTitles.some(t => t.includes("baby"));
             const hasEffects = addonTitles.some(t => t.includes("effects"));
@@ -267,8 +267,8 @@ document.addEventListener('DOMContentLoaded', () => {
             }
         }
         // ===== SEMI PERMANENT COULEUR UNIE (Sans pédicure) =====
-        else if (mainTitle.includes("semi permanent pieds couleur unie")) {
-            const hasRemplissage = addonTitles.some(t => t.includes("remplissage 3 semaines max"));
+        else if (mainTitle.includes("semi permanent couleur unie")) {
+            const hasRemplissage = addonTitles.some(t => t.includes("remplissage gel"));
             const hasFrench = addonTitles.some(t => t.includes("french"));
             const hasBaby = addonTitles.some(t => t.includes("baby"));
             const hasEffects = addonTitles.some(t => t.includes("effects"));
@@ -303,8 +303,8 @@ document.addEventListener('DOMContentLoaded', () => {
             }
         }
         // ===== GAINAGE =====
-        else if (mainTitle.includes("gainage couleur unie")) {
-            const hasRemplissage = addonTitles.some(t => t.includes("remplissage 3 semaines max"));
+        else if (mainTitle.includes("gainage ongles naturels")) {
+            const hasRemplissage = addonTitles.some(t => t.includes("remplissage gel"));
             const hasFrench = addonTitles.some(t => t.includes("french"));
             const hasBaby = addonTitles.some(t => t.includes("baby"));
             const hasEffects = addonTitles.some(t => t.includes("effects"));
@@ -340,7 +340,7 @@ document.addEventListener('DOMContentLoaded', () => {
         }
         // ===== RALLONGEMENT GEL S-M =====
         else if (mainTitle.includes("rallongement gel s-m")) {
-            const hasRemplissage = addonTitles.some(t => t.includes("remplissage 3 semaines max"));
+            const hasRemplissage = addonTitles.some(t => t.includes("remplissage gel"));
             const hasFrench = addonTitles.some(t => t.includes("french"));
             const hasBaby = addonTitles.some(t => t.includes("baby"));
             const hasEffects = addonTitles.some(t => t.includes("effects"));
@@ -376,7 +376,7 @@ document.addEventListener('DOMContentLoaded', () => {
         }
 // ===== RALLONGEMENT GEL L-XL =====
         else if (mainTitle.includes("rallongement gel l") && mainTitle.includes("xl")) {
-            const hasRemplissage = addonTitles.some(t => t.includes("remplissage 3 semaines max"));
+            const hasRemplissage = addonTitles.some(t => t.includes("remplissage gel"));
             const hasFrench = addonTitles.some(t => t.includes("french"));
             const hasBaby = addonTitles.some(t => t.includes("baby"));
             const hasEffects = addonTitles.some(t => t.includes("effects"));
@@ -472,7 +472,7 @@ document.addEventListener('DOMContentLoaded', () => {
             const isRemplissageGel = titleText.includes('remplissage gel');
             const isClassicAddon = titleText.includes('french') || titleText.includes('baby') || titleText.includes('effects') || titleText.includes('strass');
             
-            const isRemplissageSimple = (titleText.includes('remplissage 3 semaines') || titleText.includes('remplissage  3 semaines'));
+            const isRemplissageSimple = (titleText.includes('remplissage 3 semaines') || titleText.includes('remplissage  3 semaines')) && !titleText.includes('+');
             const isRemplissagePlus = titleText.includes('remplissage + 3 semaines') || titleText.includes('remplissage  + 3 semaines');
             const isRemplissageCils = isRemplissageSimple || isRemplissagePlus;
 
