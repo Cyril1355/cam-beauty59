@@ -231,7 +231,7 @@ document.addEventListener('DOMContentLoaded', () => {
         const mainTitle = selectedMain.querySelector('.item-title')?.textContent.toLowerCase().trim();
 
         // ===== SEMI PERMANENT PÉDICURE (En premier car plus spécifique) =====
-        if (mainTitle.includes("semi permanent couleur unie + pédicure")) {
+        if (mainTitle.includes("semi permanent mains couleur unie")) {
             const hasRemplissage = addonTitles.some(t => t.includes("remplissage 3 semaines max"));
             const hasFrench = addonTitles.some(t => t.includes("french"));
             const hasBaby = addonTitles.some(t => t.includes("baby"));
@@ -267,7 +267,7 @@ document.addEventListener('DOMContentLoaded', () => {
             }
         }
         // ===== SEMI PERMANENT COULEUR UNIE (Sans pédicure) =====
-        else if (mainTitle.includes("semi permanent couleur unie")) {
+        else if (mainTitle.includes("semi permanent pieds couleur unie")) {
             const hasRemplissage = addonTitles.some(t => t.includes("remplissage 3 semaines max"));
             const hasFrench = addonTitles.some(t => t.includes("french"));
             const hasBaby = addonTitles.some(t => t.includes("baby"));
@@ -303,7 +303,7 @@ document.addEventListener('DOMContentLoaded', () => {
             }
         }
         // ===== GAINAGE =====
-        else if (mainTitle.includes("gainage ongles naturels")) {
+        else if (mainTitle.includes("gainage couleur unie")) {
             const hasRemplissage = addonTitles.some(t => t.includes("remplissage 3 semaines max"));
             const hasFrench = addonTitles.some(t => t.includes("french"));
             const hasBaby = addonTitles.some(t => t.includes("baby"));
