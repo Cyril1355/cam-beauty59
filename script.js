@@ -472,7 +472,7 @@ document.addEventListener('DOMContentLoaded', () => {
             const isRemplissageGel = titleText.includes('remplissage gel');
             const isClassicAddon = titleText.includes('french') || titleText.includes('baby') || titleText.includes('effects') || titleText.includes('strass');
             
-            const isRemplissageSimple = (titleText.includes('remplissage 3 semaines') || titleText.includes('remplissage  3 semaines')) && !titleText.includes('+');
+            const isRemplissageSimple = (titleText.includes('remplissage 3 semaines') || titleText.includes('remplissage  3 semaines'));
             const isRemplissagePlus = titleText.includes('remplissage + 3 semaines') || titleText.includes('remplissage  + 3 semaines');
             const isRemplissageCils = isRemplissageSimple || isRemplissagePlus;
 
